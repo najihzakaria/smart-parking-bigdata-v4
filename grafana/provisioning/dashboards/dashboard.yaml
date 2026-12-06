@@ -1,0 +1,21 @@
+apiVersion: 1
+providers:
+  - name: smart-parking
+    orgId: 1
+    folder: Smart Parking
+    type: file
+    # disableDeletion: false (CONSERVE, volontaire) : Grafana ne
+    # supprime JAMAIS un dashboard qui disparait du dossier
+    # provisionne. Un dashboard retire par erreur (ou un original
+    # remplace temporairement par le modele) n'est donc pas efface
+    # de la base Grafana. Ne pas passer a true sans decision explicite.
+    disableDeletion: false
+    updateIntervalSeconds: 10
+    allowUiUpdates: true
+    # Dossier surveille : /etc/grafana/dashboards (monte sur
+    # ./grafana/dashboards). Le modele de secours NE DOIT PAS s'y
+    # trouver : il vit dans grafana/dashboards-modele/ (non surveille)
+    # et n'est copie ici que sur activation explicite
+    # (voir grafana/dashboards/README.md).
+    options:
+      path: /etc/grafana/dashboards

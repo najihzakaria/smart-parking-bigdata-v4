@@ -1,0 +1,12 @@
+# Dependances Python de l'hote (simulateur + passerelle MQTT-Kafka).
+# Versions FIGEES sur celles reellement testees (installation pip
+# verifiee le 2026-12-03, Python 3.12) : ne pas les changer sans
+# retester `pip install -r requirements.txt` + les imports.
+# Installation : python -m venv .venv ; .venv\Scripts\activate (Windows)
+#   ou source .venv/bin/activate (Linux/macOS) ; pip install -r requirements.txt
+paho-mqtt==2.2.0
+confluent-kafka==2.16.2
+
+# Dependances de maintenance (optionnelles) :
+# - PyYAML : repli de scripts/check-env.sh si Docker Compose est absent.
+#   Installer uniquement si besoin : pip install "PyYAML>=6.0"

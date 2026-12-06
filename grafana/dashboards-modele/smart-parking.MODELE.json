@@ -1,0 +1,316 @@
+{
+  "uid": "smart-parking-modele",
+  "title": "Smart Parking — Monitoring & Prediction (modèle)",
+  "tags": [
+    "smart-parking",
+    "modele"
+  ],
+  "timezone": "utc",
+  "editable": true,
+  "refresh": "1m",
+  "time": {
+    "from": "now-24h",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Nombre total de places",
+      "type": "stat",
+      "datasource": {
+        "type": "postgres",
+        "uid": "postgres-smart-parking"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 6,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawSql": "SELECT SUM(total_places) AS value FROM parking_statistics;",
+          "datasource": {
+            "type": "postgres",
+            "uid": "postgres-smart-parking"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto"
+      }
+    },
+    {
+      "id": 2,
+      "title": "Places libres",
+      "type": "stat",
+      "datasource": {
+        "type": "postgres",
+        "uid": "postgres-smart-parking"
+      },
+      "gridPos": {
+        "x": 6,
+        "y": 0,
+        "w": 6,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawSql": "SELECT SUM(places_libres) AS value FROM parking_statistics;",
+          "datasource": {
+            "type": "postgres",
+            "uid": "postgres-smart-parking"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto"
+      }
+    },
+    {
+      "id": 3,
+      "title": "Places occupées",
+      "type": "stat",
+      "datasource": {
+        "type": "postgres",
+        "uid": "postgres-smart-parking"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 6,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawSql": "SELECT SUM(places_occupees) AS value FROM parking_statistics;",
+          "datasource": {
+            "type": "postgres",
+            "uid": "postgres-smart-parking"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto"
+      }
+    },
+    {
+      "id": 4,
+      "title": "Taux d'occupation global",
+      "type": "gauge",
+      "datasource": {
+        "type": "postgres",
+        "uid": "postgres-smart-parking"
+      },
+      "gridPos": {
+        "x": 18,
+        "y": 0,
+        "w": 6,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawSql": "SELECT ROUND(SUM(places_occupees) * 100.0 / NULLIF(SUM(total_places), 0), 2) AS value FROM parking_statistics;",
+          "datasource": {
+            "type": "postgres",
+            "uid": "postgres-smart-parking"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "min": 0,
+          "max": 100,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": 0
+              },
+              {
+                "color": "yellow",
+                "value": 70
+              },
+              {
+                "color": "red",
+                "value": 90
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "showThresholdLabels": false,
+        "showThresholdMarkers": true
+      }
+    },
+    {
+      "id": 5,
+      "title": "Taux d'occupation par zone",
+      "type": "barchart",
+      "datasource": {
+        "type": "postgres",
+        "uid": "postgres-smart-parking"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawSql": "SELECT zone, taux_occupation AS value FROM parking_statistics ORDER BY zone;",
+          "datasource": {
+            "type": "postgres",
+            "uid": "postgres-smart-parking"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 6,
+      "title": "Places libres et occupées par zone",
+      "type": "barchart",
+      "datasource": {
+        "type": "postgres",
+        "uid": "postgres-smart-parking"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 8,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawSql": "SELECT zone, places_libres, places_occupees FROM parking_statistics ORDER BY zone;",
+          "datasource": {
+            "type": "postgres",
+            "uid": "postgres-smart-parking"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 7,
+      "title": "Évolution horaire du taux d'occupation",
+      "type": "timeseries",
+      "datasource": {
+        "type": "postgres",
+        "uid": "postgres-smart-parking"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 17,
+        "w": 24,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "time_series",
+          "rawSql": "SELECT heure AS \"time\", zone AS metric, taux_occupation AS value FROM parking_hourly WHERE $__timeFilter(heure) AND couverture_pct >= 80 ORDER BY heure;",
+          "datasource": {
+            "type": "postgres",
+            "uid": "postgres-smart-parking"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 8,
+      "title": "Prédictions de l'occupation sur 24 heures",
+      "type": "timeseries",
+      "datasource": {
+        "type": "postgres",
+        "uid": "postgres-smart-parking"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 26,
+        "w": 24,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "time_series",
+          "rawSql": "SELECT date AS \"time\", zone AS metric, taux_occupation_predit AS value FROM parking_predictions WHERE batch_id = (SELECT batch_id FROM parking_predictions GROUP BY batch_id HAVING COUNT(*)=96 ORDER BY MAX(timestamp) DESC LIMIT 1) ORDER BY date;",
+          "datasource": {
+            "type": "postgres",
+            "uid": "postgres-smart-parking"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "options": {}
+    }
+  ],
+  "id": null
+}

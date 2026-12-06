@@ -1,0 +1,31 @@
+apiVersion: 1
+# Source PostgreSQL en LECTURE SEULE (compte grafana_reader).
+# UID stable : postgres-smart-parking. Le dashboard exporte doit
+# referencer ce meme UID (voir scripts/fix-dashboard-uid.py).
+# Le mot de passe vient de .env via ${GRAFANA_READER_PASSWORD} :
+# Grafana etend les variables d'environnement dans le provisioning.
+# Si le mot de passe change, il faut redemarrer Grafana.
+# Caracteres speciaux : eviter le caractere $ dans le mot de passe
+# (et les guillemets / espaces) : voir scripts/check-env.sh.
+# Un $ suivi d'un nom dans la valeur pourrait etre interprete lors
+# de l'expansion des variables. Les mots de passe generes par
+# `openssl rand -base64` peuvent contenir $ : les regenerer sans $
+# (ou verifier avec scripts/check-env.sh, qui avertit).
+datasources:
+  - name: PostgreSQL - Smart Parking
+    type: postgres
+    uid: postgres-smart-parking
+    access: proxy
+    url: postgres:5432
+    user: grafana_reader
+    isDefault: true
+    editable: false
+    jsonData:
+      # Nom de la base : dans jsonData, conformement au provisioning
+      # Grafana pour PostgreSQL (pas au niveau superieur).
+      database: smart_parking
+      sslmode: disable
+      postgresVersion: 1600
+      timescaledb: false
+    secureJsonData:
+      password: ${GRAFANA_READER_PASSWORD}

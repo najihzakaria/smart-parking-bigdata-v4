@@ -1,0 +1,57 @@
+# Fichiers sensibles — NE JAMAIS COMMITTER
+backups/
+ROTATION-*.txt
+rotation-state-*.txt
+*.tar.gz
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+*.egg-info/
+
+# Airflow
+airflow/logs/
+airflow/airflow.db
+airflow/airflow.cfg
+
+# Spark / Hudi
+spark-warehouse/
+metastore_db/
+derby.log
+checkpoints/
+
+# Données locales et volumes Docker
+data/
+*.parquet
+*.csv
+*.jsonl
+
+# Logs
+*.log
+logs/
+
+# Grafana (données locales, pas la définition du dashboard)
+grafana/data/
+# Sauvegardes de dashboard (l'original exporte ne doit pas etre versionne)
+*.original.json
+
+# IDE et OS
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Temporaires
+*.tmp
+*.bak
+*.swp
